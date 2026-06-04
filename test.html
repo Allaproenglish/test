@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренажёр №2: Английский для детей (A1)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Comfortaa', 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #fce4ec, #e0f7fa);
+            text-align: center;
+            padding: 20px;
+            min-height: 100vh;
+            margin: 0;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.15), 0 4px 10px rgba(0,0,0,0.1);
+            border: 2px solid #ffb74d;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #ff6b6b;
+            font-size: 32px;
+            text-shadow: 2px 2px 0 #ffe0b2;
+            margin-top: 0;
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        .step.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        button {
+            background: #ff7043;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 35px;
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+            margin: 8px;
+            transition: 0.3s;
+            font-family: 'Comfortaa', 'Comic Sans MS', cursive, sans-serif;
+            box-shadow: 0 4px 10px rgba(255,87,34,0.4);
+        }
+
+        button:hover {
+            background: #f4511e;
+            transform: scale(1.04);
+        }
+
+        button.small {
+            font-size: 14px;
+            padding: 8px 16px;
+        }
+
+        .letter-btn {
+            font-size: 28px;
+            margin: 5px;
+            padding: 12px 18px;
+            background: #ffcc80;
+            color: #333;
+            border-radius: 15px;
+            font-family: 'Comfortaa', 'Comic Sans MS', cursive, sans-serif;
+            border: 2px solid #ffb74d;
+            box-shadow: 0 2px 6px rgba(255,112,67,0.3);
+        }
+
+        .letter-btn:hover {
+            background: #ffb74d;
+            transform: scale(1.05);
+        }
+
+        input, select {
+            padding: 10px 15px;
+            font-size: 16px;
+            border-radius: 12px;
+            border: 2px solid #ffcc80;
+            margin: 5px;
+            text-align: center;
+            font-family: 'Comfortaa', 'Comic Sans MS', cursive, sans-serif;
+            background: #fff8e1;
+            box-shadow: 0 2px 4px rgba(255,160,0,0.1);
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        .score { font-size: 18px; color: #d84315; margin: 10px; }
+        .feedback { font-size: 18px; margin: 8px; min-height: 25px; color: #bf360c; }
+        .stars { font-size: 40px; }
+        .emoji-big { font-size: 70px; margin: 15px; }
+
+        .word-option {
+            display: inline-block;
+            background: #fff3e0;
+            padding: 14px 28px;
+            border-radius: 25px;
+            font-size: 22px;
+            margin: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 3px solid #ffcc80;
+            font-family: 'Comfortaa', 'Comic Sans MS', cursive, sans-serif;
+            box-shadow: 0 2px 6px rgba(255,112,67,0.2);
+        }
+
+        .word-option:hover {
+            background: #ffe0b2;
+            border-color: #ff7043;
+            transform: translateY(-2px);
+        }
+
+        .word-option.correct {
+            border-color: #2e7d32 !important;
+            background: #c8e6c9 !important;
+        }
+
+        .word-option.wrong {
+            border-color: #b71c1c !important;
+            background: #ffcdd2 !important;
+        }
+
+        .word-btn {
+            background: #ffecb3;
+            color: #333;
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            user-select: none;
+            border: 2px solid #ffcc80;
+            font-family: 'Comfortaa', 'Comic Sans MS', cursive, sans-serif;
+            transition: 0.2s;
+            box-shadow: 0 2px 4px rgba(255,160,0,0.2);
+        }
+
+        .word-btn:hover {
+            background: #ffe0b2;
+            border-color: #ff7043;
+        }
+
+        .sentence-line {
+            display: inline-block;
+            min-width: 250px;
+            border-bottom: 2px dashed #ff8a65;
+            padding: 5px 10px;
+            margin: 5px;
+            font-size: 18px;
+            min-height: 30px;
+            background: #fff8e1;
+        }
+
+        .match-row {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .welcome-brand {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 10px 0 20px;
+            color: #bf360c;
+        }
+
+        #fireworksCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .preposition-word {
+            font-size: 60px;
+            font-weight: bold;
+            margin: 20px;
+            color: #d84315;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="fireworksCanvas"></canvas>
+
+    <div class="container">
+        <h1>✨ Тренажёр №2 (A1)</h1>
+
+        <!-- Шаг 1: Приветствие -->
+        <div id="step1" class="step active">
+            <p class="welcome-brand">🐨👩🏽‍💻 Добро пожаловать на Alla.pro_english!</p>
+            <p class="emoji-big">👋</p>
+            <p style="font-size:22px;"><b>What is your name?</b></p>
+            <input type="text" id="nameInput" placeholder="Your name">
+            <br><button onclick="greet()">Ответить</button>
+            <p class="feedback" id="greetingFeedback"></p>
+            <div id="greetingNext" style="display:none;">
+                <p style="font-size:22px;"><b>How old are you?</b></p>
+                <input type="number" id="ageInput" placeholder="Your age" min="3" max="99">
+                <br><button onclick="submitAge()">Ответить</button>
+                <p class="feedback" id="ageFeedback"></p>
+            </div>
+        </div>
+
+        <!-- Шаг 2: Задание 1 – have got / has got -->
+        <div id="step2" class="step">
+            <p class="emoji-big">🐱</p>
+            <p><b>Задание 1:</b> Вставь <b>have got</b> или <b>has got</b></p>
+            <div id="haveGotBlanks"></div>
+            <button onclick="checkHaveGot()">Проверить</button>
+            <p class="feedback" id="haveGotFeedback"></p>
+            <div id="haveGotNext" style="display:none;">
+                <button onclick="nextStep(3)">Дальше ➡️</button>
+            </div>
+        </div>
+
+        <!-- Шаг 3: Задание 2 – can / can't -->
+        <div id="step3" class="step">
+            <p class="emoji-big">🎾</p>
+            <p><b>Задание 2:</b> Выбери <b>can</b> или <b>can't</b></p>
+            <div id="canBlanks"></div>
+            <button onclick="checkCan()">Проверить</button>
+            <p class="feedback" id="canFeedback"></p>
+            <div id="canNext" style="display:none;">
+                <button onclick="nextStep(4)">Дальше ➡️</button>
+            </div>
+        </div>
+
+        <!-- Шаг 4: Задание 3 – Present Continuous -->
+        <div id="step4" class="step">
+            <p class="emoji-big">🏃</p>
+            <p><b>Задание 3:</b> Выбери правильную форму глагола (Present Continuous)</p>
+            <div id="presContBlanks"></div>
+            <button onclick="checkPresCont()">Проверить</button>
+            <p class="feedback" id="presContFeedback"></p>
+            <div id="presContNext" style="display:none;">
+                <button onclick="nextStep(5)">Дальше ➡️</button>
+            </div>
+        </div>
+
+        <!-- Шаг 5: Задание 4 – Цвета и одежда -->
+        <div id="step5" class="step">
+            <p class="emoji-big">👗</p>
+            <p><b>Задание 4:</b> Посмотри на картинку и выбери правильное описание</p>
+            <div id="clothesArea"></div>
+            <p class="feedback" id="clothesFeedback"></p>
+            <div id="clothesScore">Одежда: 0 / 5</div>
+            <div id="clothesNext" style="display:none;">
+                <button onclick="nextStep(6)">Дальше ➡️</button>
+            </div>
+        </div>
+
+        <!-- Шаг 6: Задание 5 – Предлоги места (перевод) -->
+        <div id="step6" class="step">
+            <p class="emoji-big">📦</p>
+            <p><b>Задание 5:</b> Выбери правильный перевод предлога</p>
+            <div id="prepositionArea"></div>
+            <p class="feedback" id="prepositionFeedback"></p>
+            <div id="prepositionScore">Предлоги: 0 / 5</div>
+            <div id="prepositionNext" style="display:none;">
+                <button onclick="nextStep(7)">Дальше ➡️</button>
+            </div>
+        </div>
+
+        <!-- Шаг 7: Бонус – There is / There are -->
+        <div id="step7" class="step">
+            <p class="emoji-big">🏠</p>
+            <p><b>Бонус:</b> Вставь <b>There is</b> или <b>There are</b></p>
+            <div id="thereIsBlanks"></div>
+            <button onclick="checkThereIs()">Проверить</button>
+            <p class="feedback" id="thereIsFeedback"></p>
+            <div id="thereIsNext" style="display:none;">
+                <button onclick="nextStep(8)">Завершить 🏁</button>
+            </div>
+        </div>
+
+        <!-- Шаг 8: Результат -->
+        <div id="step8" class="step">
+            <p class="emoji-big">🏅</p>
+            <h2>Ты — супер!</h2>
+            <div class="stars" id="starsContainer"></div>
+            <p>Ты справился со вторым тренажёром! Продолжай учить английский 😊</p>
+            <button onclick="restart()">Пройти ещё раз 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        let userName = "";
+        let userAge = "";
+        let totalCorrectTasks = 0;
+
+        // --- Шаг 1: Приветствие ---
+        function greet() {
+            userName = document.getElementById('nameInput').value.trim();
+            if (userName === "") {
+                document.getElementById('greetingFeedback').innerHTML = "Please enter your name 😊";
+                return;
+            }
+            document.getElementById('greetingFeedback').innerHTML = `Hello, ${userName}! Nice to meet you!`;
+            document.getElementById('greetingNext').style.display = 'block';
+        }
+
+        function submitAge() {
+            userAge = document.getElementById('ageInput').value.trim();
+            if (userAge === "" || isNaN(userAge) || userAge < 3 || userAge > 99) {
+                document.getElementById('ageFeedback').innerHTML = "Please enter a valid age (3-99) 😊";
+                return;
+            }
+            document.getElementById('ageFeedback').innerHTML = `Wow, ${userAge} years old! Let's learn English!`;
+            setTimeout(() => nextStep(2), 2000);
+        }
+
+        function nextStep(step) {
+            document.getElementById('step' + currentStep).classList.remove('active');
+            currentStep = step;
+            document.getElementById('step' + currentStep).classList.add('active');
+            if (step === 2) buildHaveGot();
+            if (step === 3) buildCan();
+            if (step === 4) buildPresCont();
+            if (step === 5) startClothes();
+            if (step === 6) startPrepositions();
+            if (step === 7) buildThereIs();
+            if (step === 8) {
+                showResult();
+                startFireworks();
+            }
+        }
+
+        // --- Задание 1: have got / has got ---
+        const haveGotData = [
+            "I ___ a cat.",
+            "She ___ a new bag.",
+            "We ___ two dogs.",
+            "He ___ blue eyes.",
+            "They ___ a big house.",
+            "My sister ___ a pink dress."
+        ];
+        const haveGotAnswers = ["have got","has got","have got","has got","have got","has got"];
+
+        function buildHaveGot() {
+            let html = '';
+            haveGotData.forEach((s, i) => {
+                html += `<p>${s.replace('___', `<select id="hg${i}"><option value="">выбери</option><option value="have got">have got</option><option value="has got">has got</option></select>`)}</p>`;
+            });
+            document.getElementById('haveGotBlanks').innerHTML = html;
+            document.getElementById('haveGotFeedback').innerHTML = '';
+            document.getElementById('haveGotNext').style.display = 'none';
+        }
+
+        function checkHaveGot() {
+            let allCorrect = true;
+            for (let i = 0; i < haveGotAnswers.length; i++) {
+                let sel = document.getElementById('hg'+i);
+                if (sel.value !== haveGotAnswers[i]) {
+                    allCorrect = false;
+                    sel.style.border = '2px solid red';
+                } else {
+                    sel.style.border = '2px solid green';
+                }
+            }
+            if (allCorrect) {
+                document.getElementById('haveGotFeedback').innerHTML = '✅ Все верно!';
+                document.getElementById('haveGotNext').style.display = 'block';
+                totalCorrectTasks++;
+            } else {
+                document.getElementById('haveGotFeedback').innerHTML = '❌ Есть ошибки, поправь и проверь снова.';
+            }
+        }
+
+        // --- Задание 2: can / can't ---
+        const canData = [
+            "Fish ___ fly.",
+            "I ___ swim very well.",
+            "A baby ___ drive a car.",
+            "Birds ___ sing.",
+            "We ___ speak English."
+        ];
+        const canAnswers = ["can't","can","can't","can","can"];
+
+        function buildCan() {
+            let html = '';
+            canData.forEach((s, i) => {
+                html += `<p>${s.replace('___', `<select id="can${i}"><option value="">выбери</option><option value="can">can</option><option value="can't">can't</option></select>`)}</p>`;
+            });
+            document.getElementById('canBlanks').innerHTML = html;
+            document.getElementById('canFeedback').innerHTML = '';
+            document.getElementById('canNext').style.display = 'none';
+        }
+
+        function checkCan() {
+            let allCorrect = true;
+            for (let i = 0; i < canAnswers.length; i++) {
+                let sel = document.getElementById('can'+i);
+                if (sel.value !== canAnswers[i]) {
+                    allCorrect = false;
+                    sel.style.border = '2px solid red';
+                } else {
+                    sel.style.border = '2px solid green';
+                }
+            }
+            if (allCorrect) {
+                document.getElementById('canFeedback').innerHTML = '✅ Все верно!';
+                document.getElementById('canNext').style.display = 'block';
+                totalCorrectTasks++;
+            } else {
+                document.getElementById('canFeedback').innerHTML = '❌ Есть ошибки, поправь и проверь снова.';
+            }
+        }
+
+        // --- Задание 3: Present Continuous ---
+        const presContData = [
+            "She ___ (read) a book now.",
+            "Look! The boys ___ (play) football.",
+            "I ___ (do) my homework at the moment.",
+            "Listen! The baby ___ (cry).",
+            "We ___ (have) dinner now."
+        ];
+        const presContAnswers = ["is reading","are playing","am doing","is crying","are having"];
+
+        function buildPresCont() {
+            let html = '';
+            presContData.forEach((s, i) => {
+                html += `<p>${s.replace(/___.*?\)/, `<select id="pc${i}"><option value="">выбери</option><option value="is reading">is reading</option><option value="are playing">are playing</option><option value="am doing">am doing</option><option value="is crying">is crying</option><option value="are having">are having</option></select>`)}</p>`;
+            });
+            document.getElementById('presContBlanks').innerHTML = html;
+            document.getElementById('presContFeedback').innerHTML = '';
+            document.getElementById('presContNext').style.display = 'none';
+        }
+
+        function checkPresCont() {
+            let allCorrect = true;
+            for (let i = 0; i < presContAnswers.length; i++) {
+                let sel = document.getElementById('pc'+i);
+                if (sel.value !== presContAnswers[i]) {
+                    allCorrect = false;
+                    sel.style.border = '2px solid red';
+                } else {
+                    sel.style.border = '2px solid green';
+                }
+            }
+            if (allCorrect) {
+                document.getElementById('presContFeedback').innerHTML = '✅ Все верно!';
+                document.getElementById('presContNext').style.display = 'block';
+                totalCorrectTasks++;
+            } else {
+                document.getElementById('presContFeedback').innerHTML = '❌ Есть ошибки, поправь и проверь снова.';
+            }
+        }
+
+        // --- Задание 4: Одежда и цвета (исправлено) ---
+        const clothesData = [
+            { emoji: "👗", desc: "a blue dress", options: ["a blue dress", "a green skirt", "blue trousers", "a red hat"] },
+            { emoji: "👖", desc: "blue jeans", options: ["black shoes", "blue jeans", "a white T-shirt", "a brown coat"] },
+            { emoji: "🧥", desc: "a yellow jacket", options: ["a yellow jacket", "a purple sweater", "an orange shirt", "grey socks"] },
+            { emoji: "👟", desc: "pink trainers", options: ["brown boots", "red sandals", "pink trainers", "green slippers"] },
+            { emoji: "🧢", desc: "a blue cap", options: ["a blue cap", "a red cap", "a black scarf", "pink gloves"] }
+        ];
+        let clothesIndex = 0;
+        let clothesScore = 0;
+        let clothesActive = false;
+
+        function startClothes() {
+            clothesIndex = 0;
+            clothesScore = 0;
+            clothesActive = true;
+            document.getElementById('clothesFeedback').innerHTML = '';
+            document.getElementById('clothesScore').textContent = `Одежда: 0 / ${clothesData.length}`;
+            document.getElementById('clothesNext').style.display = 'none';
+            showClothes();
+        }
+
+        function showClothes() {
+            if (clothesIndex >= clothesData.length) {
+                endClothes();
+                return;
+            }
+            let item = clothesData[clothesIndex];
+            let optionsHtml = item.options.map(opt => 
+                `<span class="word-option" onclick="selectClothes('${opt}', this)">${opt}</span>`
+            ).join('');
+            document.getElementById('clothesArea').innerHTML = `
+                <div class="emoji-big">${item.emoji}</div>
+                <div>${optionsHtml}</div>
+            `;
+            document.getElementById('clothesFeedback').innerHTML = '';
+        }
+
+        function selectClothes(selected, el) {
+            if (!clothesActive) return;
+            let item = clothesData[clothesIndex];
+            document.querySelectorAll('.word-option').forEach(e => e.style.pointerEvents = 'none');
+            if (selected === item.desc) {
+                el.classList.add('correct');
+                clothesScore++;
+                document.getElementById('clothesFeedback').innerHTML = '✅ Правильно!';
+            } else {
+                el.classList.add('wrong');
+                document.getElementById('clothesFeedback').innerHTML = `❌ Неправильно. Правильный ответ: ${item.desc}`;
+                document.querySelectorAll('.word-option').forEach(e => {
+                    if (e.innerText === item.desc) e.classList.add('correct');
+                });
+            }
+            clothesIndex++;
+            document.getElementById('clothesScore').textContent = `Одежда: ${clothesIndex} / ${clothesData.length}`;
+            setTimeout(() => {
+                if (clothesIndex < clothesData.length) showClothes();
+                else endClothes();
+            }, 1200);
+        }
+
+        function endClothes() {
+            clothesActive = false;
+            document.getElementById('clothesFeedback').innerHTML = `Одежда пройдена! Счёт: ${clothesScore} из ${clothesData.length}`;
+            document.getElementById('clothesNext').style.display = 'block';
+            if (clothesScore === clothesData.length) totalCorrectTasks++;
+        }
+
+        // --- Задание 5: Предлоги места (перевод) ---
+        const prepositionData = [
+            { word: "in", correct: "в", options: ["на", "в", "под", "рядом"] },
+            { word: "on", correct: "на", options: ["в", "на", "под", "перед"] },
+            { word: "under", correct: "под", options: ["над", "под", "в", "рядом"] },
+            { word: "behind", correct: "за", options: ["перед", "за", "в", "на"] },
+            { word: "next to", correct: "рядом", options: ["рядом", "далеко", "внутри", "сзади"] }
+        ];
+        let prepositionIndex = 0;
+        let prepositionScore = 0;
+        let prepositionActive = false;
+
+        function startPrepositions() {
+            prepositionIndex = 0;
+            prepositionScore = 0;
+            prepositionActive = true;
+            document.getElementById('prepositionFeedback').innerHTML = '';
+            document.getElementById('prepositionScore').textContent = `Предлоги: 0 / ${prepositionData.length}`;
+            document.getElementById('prepositionNext').style.display = 'none';
+            showPreposition();
+        }
+
+        function showPreposition() {
+            if (prepositionIndex >= prepositionData.length) {
+                endPrepositions();
+                return;
+            }
+            let item = prepositionData[prepositionIndex];
+            let optionsHtml = item.options.map(opt => 
+                `<span class="word-option" onclick="selectPreposition('${opt}', this)">${opt}</span>`
+            ).join('');
+            document.getElementById('prepositionArea').innerHTML = `
+                <div class="preposition-word">${item.word}</div>
+                <div>${optionsHtml}</div>
+            `;
+            document.getElementById('prepositionFeedback').innerHTML = '';
+        }
+
+        function selectPreposition(selected, el) {
+            if (!prepositionActive) return;
+            let item = prepositionData[prepositionIndex];
+            document.querySelectorAll('.word-option').forEach(e => e.style.pointerEvents = 'none');
+            if (selected === item.correct) {
+                el.classList.add('correct');
+                prepositionScore++;
+                document.getElementById('prepositionFeedback').innerHTML = '✅ Правильно!';
+            } else {
+                el.classList.add('wrong');
+                document.getElementById('prepositionFeedback').innerHTML = `❌ Неправильно. Правильный ответ: ${item.correct}`;
+                document.querySelectorAll('.word-option').forEach(e => {
+                    if (e.innerText === item.correct) e.classList.add('correct');
+                });
+            }
+            prepositionIndex++;
+            document.getElementById('prepositionScore').textContent = `Предлоги: ${prepositionIndex} / ${prepositionData.length}`;
+            setTimeout(() => {
+                if (prepositionIndex < prepositionData.length) showPreposition();
+                else endPrepositions();
+            }, 1200);
+        }
+
+        function endPrepositions() {
+            prepositionActive = false;
+            document.getElementById('prepositionFeedback').innerHTML = `Предлоги пройдены! Счёт: ${prepositionScore} из ${prepositionData.length}`;
+            document.getElementById('prepositionNext').style.display = 'block';
+            if (prepositionScore === prepositionData.length) totalCorrectTasks++;
+        }
+
+        // --- Задание 6 (Бонус): There is / There are ---
+        const thereIsData = [
+            "___ a cat in the room.",
+            "___ two books on the desk.",
+            "___ some milk in the glass.",
+            "___ three birds in the tree.",
+            "___ an apple on the table."
+        ];
+        const thereIsAnswers = ["There is","There are","There is","There are","There is"];
+
+        function buildThereIs() {
+            let html = '';
+            thereIsData.forEach((s, i) => {
+                html += `<p>${s.replace('___', `<select id="ti${i}"><option value="">выбери</option><option value="There is">There is</option><option value="There are">There are</option></select>`)}</p>`;
+            });
+            document.getElementById('thereIsBlanks').innerHTML = html;
+            document.getElementById('thereIsFeedback').innerHTML = '';
+            document.getElementById('thereIsNext').style.display = 'none';
+        }
+
+        function checkThereIs() {
+            let allCorrect = true;
+            for (let i = 0; i < thereIsAnswers.length; i++) {
+                let sel = document.getElementById('ti'+i);
+                if (sel.value !== thereIsAnswers[i]) {
+                    allCorrect = false;
+                    sel.style.border = '2px solid red';
+                } else {
+                    sel.style.border = '2px solid green';
+                }
+            }
+            if (allCorrect) {
+                document.getElementById('thereIsFeedback').innerHTML = '✅ Все верно!';
+                document.getElementById('thereIsNext').style.display = 'block';
+                totalCorrectTasks++;
+            } else {
+                document.getElementById('thereIsFeedback').innerHTML = '❌ Есть ошибки, поправь и проверь снова.';
+            }
+        }
+
+        // --- Шаг 8: Результат ---
+        function showResult() {
+            let stars = '';
+            if (totalCorrectTasks >= 6) stars = '⭐⭐⭐⭐⭐';
+            else if (totalCorrectTasks >= 5) stars = '⭐⭐⭐⭐';
+            else if (totalCorrectTasks >= 4) stars = '⭐⭐⭐';
+            else stars = '⭐⭐';
+            document.getElementById('starsContainer').textContent = stars;
+        }
+
+        function restart() {
+            location.reload();
+        }
+
+        // ========== ФЕЙЕРВЕРК ==========
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        let fireworks = [];
+        let animationId;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 4 + 2;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.alpha = 1;
+                this.size = Math.random() * 4 + 2;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += 0.06;
+                this.alpha -= 0.01;
+            }
+            draw(ctx) {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class Rocket {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height;
+                this.color = `hsl(${Math.random() * 360}, 100%, 60%)`;
+                this.vx = (Math.random() - 0.5) * 2;
+                this.vy = -(Math.random() * 7 + 5);
+                this.particles = [];
+                this.exploded = false;
+            }
+            update() {
+                if (!this.exploded) {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    if (this.vy > 0 || this.y < canvas.height * 0.2) {
+                        this.explode();
+                    }
+                }
+                this.particles.forEach(p => p.update());
+                this.particles = this.particles.filter(p => p.alpha > 0);
+            }
+            explode() {
+                if (this.exploded) return;
+                this.exploded = true;
+                for (let i = 0; i < 50; i++) {
+                    this.particles.push(new Particle(this.x, this.y, this.color));
+                }
+            }
+            draw(ctx) {
+                if (!this.exploded) {
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                this.particles.forEach(p => p.draw(ctx));
+            }
+            get alive() {
+                return !this.exploded || this.particles.length > 0;
+            }
+        }
+
+        function animateFireworks() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (Math.random() < 0.2) {
+                fireworks.push(new Rocket());
+            }
+            fireworks.forEach(f => f.update());
+            fireworks.forEach(f => f.draw(ctx));
+            fireworks = fireworks.filter(f => f.alive);
+            animationId = requestAnimationFrame(animateFireworks);
+        }
+
+        function startFireworks() {
+            if (animationId) cancelAnimationFrame(animationId);
+            fireworks = [];
+            animateFireworks();
+            setTimeout(() => {
+                if (animationId) cancelAnimationFrame(animationId);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                fireworks = [];
+            }, 8000);
+        }
+
+        window.addEventListener('beforeunload', () => {
+            if (animationId) cancelAnimationFrame(animationId);
+        });
+    </script>
+</body>
+</html>

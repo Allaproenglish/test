@@ -338,9 +338,9 @@
             </div>
         </div>
 
-        <!-- Шаг 5: Задание 4 – Цвета и одежда (исправлено) -->
+        <!-- Шаг 5: Задание 4 – Одежда (только названия, без цветов) -->
         <div id="step5" class="step">
-            <p><b>Задание 4:</b> Посмотри на картинку и выбери правильное описание</p>
+            <p><b>Задание 4:</b> Посмотри на картинку и выбери правильное название одежды</p>
             <div id="clothesArea"></div>
             <p class="feedback" id="clothesFeedback"></p>
             <div id="clothesScore">Одежда: 0 / 10</div>
@@ -546,18 +546,20 @@
             }
         }
 
-        // --- Задание 4: Одежда и цвета (исправлены цвета) ---
+        // --------------------------------------------------------------
+        // ЗАДАНИЕ 4: ОДЕЖДА (ТОЛЬКО НАЗВАНИЯ ПРЕДМЕТОВ, БЕЗ ЦВЕТОВ)
+        // --------------------------------------------------------------
         const clothesData = [
-            { emoji: "👗", desc: "a blue dress", options: ["a blue dress", "a green skirt", "blue trousers", "a red hat"] },
-            { emoji: "👖", desc: "blue jeans", options: ["black shoes", "blue jeans", "a white T-shirt", "a brown coat"] },
-            { emoji: "🧥", desc: "a yellow jacket", options: ["a yellow jacket", "a purple sweater", "an orange shirt", "grey socks"] },
-            { emoji: "👟", desc: "pink trainers", options: ["brown boots", "red sandals", "pink trainers", "green slippers"] },
-            { emoji: "🧢", desc: "a blue cap", options: ["a blue cap", "a red cap", "a black scarf", "pink gloves"] },
-            { emoji: "👕", desc: "a green T-shirt", options: ["a green T-shirt", "a red T-shirt", "a white T-shirt", "a yellow T-shirt"] },
-            { emoji: "🧣", desc: "a red scarf", options: ["a red scarf", "a black scarf", "a pink scarf", "a purple scarf"] },
-            { emoji: "👞", desc: "brown shoes", options: ["brown shoes", "black shoes", "white shoes", "blue shoes"] },
-            { emoji: "🧦", desc: "yellow and blue socks", options: ["yellow and blue socks", "grey socks", "white socks", "red socks"] },
-            { emoji: "🧤", desc: "purple gloves", options: ["purple gloves", "yellow gloves", "pink gloves", "black gloves"] }
+            { emoji: "👗", desc: "dress", options: ["dress", "skirt", "blouse", "coat"] },
+            { emoji: "👖", desc: "jeans", options: ["jeans", "trousers", "shorts", "leggings"] },
+            { emoji: "🧥", desc: "jacket", options: ["jacket", "sweater", "cardigan", "hoodie"] },
+            { emoji: "👟", desc: "trainers", options: ["trainers", "boots", "sandals", "slippers"] },
+            { emoji: "🧢", desc: "cap", options: ["cap", "hat", "beanie", "visor"] },
+            { emoji: "👕", desc: "T-shirt", options: ["T-shirt", "shirt", "blouse", "top"] },
+            { emoji: "🧣", desc: "scarf", options: ["scarf", "shawl", "bandana", "tie"] },
+            { emoji: "👞", desc: "shoes", options: ["shoes", "boots", "loafers", "sneakers"] },
+            { emoji: "🧦", desc: "socks", options: ["socks", "stockings", "tights", "anklets"] },
+            { emoji: "🧤", desc: "gloves", options: ["gloves", "mittens", "wristbands", "hand warmers"] }
         ];
         let clothesIndex = 0;
         let clothesScore = 0;
@@ -584,7 +586,7 @@
             ).join('');
             document.getElementById('clothesArea').innerHTML = `
                 <div class="emoji-big">${item.emoji}</div>
-                <div>${optionsHtml}</div>
+                <div style="margin-top: 20px;">${optionsHtml}</div>
             `;
             document.getElementById('clothesFeedback').innerHTML = '';
         }
@@ -592,6 +594,7 @@
         function selectClothes(selected, el) {
             if (!clothesActive) return;
             let item = clothesData[clothesIndex];
+            // отключаем повторные клики
             document.querySelectorAll('.word-option').forEach(e => e.style.pointerEvents = 'none');
             if (selected === item.desc) {
                 el.classList.add('correct');
@@ -600,6 +603,7 @@
             } else {
                 el.classList.add('wrong');
                 document.getElementById('clothesFeedback').innerHTML = `❌ Неправильно. Правильный ответ: ${item.desc}`;
+                // подсветим верный вариант
                 document.querySelectorAll('.word-option').forEach(e => {
                     if (e.innerText === item.desc) e.classList.add('correct');
                 });
